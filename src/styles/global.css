@@ -23,6 +23,7 @@
   --line: #e6e5e4;
   --red: #c32a21;
   --serif: RegistroSerif, Georgia, serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 * {
   box-sizing: border-box;
@@ -323,9 +324,43 @@ footer a:hover {
     display: none;
   }
 }
+/* Al cambiar de página, la cabecera se queda quieta y el logo de la fila viaja a la ficha. */
+@view-transition {
+  navigation: auto;
+}
+header.frame {
+  view-transition-name: cabecera;
+}
+article .meta img {
+  view-transition-name: logo;
+}
+::view-transition-group(*) {
+  animation-duration: 0.26s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.16s;
+}
+/* Respuesta al pulsar: muy leve, porque se usan a menudo. */
+:is(#filtrar, #limpiar, #borrar, .manifest, .back, header nav a) {
+  transition: scale 0.16s var(--ease-out);
+}
+:is(#filtrar, #limpiar, #borrar, .manifest, .back, header nav a):active {
+  scale: 0.97;
+}
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
   * {
     transition: none !important;
+  }
+  *,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 article {

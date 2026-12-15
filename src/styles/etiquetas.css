@@ -95,6 +95,13 @@
     text-align: center;
     text-wrap: balance;
     pointer-events: none;
+    animation: aparecer 0.15s var(--ease-out);
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    translate: -50% -3px;
   }
 }
 .leyenda {

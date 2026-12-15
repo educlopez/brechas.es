@@ -24,8 +24,15 @@ async function actualizar(escribiendo = false) {
     if (!respuesta.ok) throw new Error()
     const pagina = new DOMParser().parseFromString(await respuesta.text(), 'text/html')
     if (signal.aborted) return
-    for (const id of ['titulo', 'vistas', 'resultados'])
-      document.getElementById(id)!.replaceWith(pagina.getElementById(id)!)
+    const cambiar = () => {
+      for (const id of ['titulo', 'vistas', 'resultados'])
+        document.getElementById(id)!.replaceWith(pagina.getElementById(id)!)
+    }
+    // Un filtro cambia toda la lista de una vez: un fundido breve evita el salto.
+    // Al escribir no, porque la lista se actualiza con cada tecla.
+    const fundido = !escribiendo && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (fundido && document.startViewTransition) await document.startViewTransition(cambiar).updateCallbackDone
+    else cambiar()
     document.getElementById('total')!.textContent = pagina.getElementById('total')!.textContent
     document.title = pagina.title
     // Mantén las etiquetas de la URL visible al filtrar sin recargar la página.

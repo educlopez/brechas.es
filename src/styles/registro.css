@@ -193,6 +193,27 @@
   flex-wrap: wrap;
   font-size: 14px;
   border-bottom: 1px solid var(--line);
+  /* El panel se despliega en lugar de empujar la lista de golpe. */
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  overflow-clip-margin: 6px;
+  transition:
+    height 0.22s var(--ease-out),
+    padding 0.22s var(--ease-out),
+    opacity 0.18s var(--ease-out),
+    display 0.22s allow-discrete;
+}
+#filtros[hidden] {
+  height: 0;
+  padding-block: 0;
+  opacity: 0;
+}
+@starting-style {
+  #filtros {
+    height: 0;
+    padding-block: 0;
+    opacity: 0;
+  }
 }
 #filtros label {
   gap: 8px;
