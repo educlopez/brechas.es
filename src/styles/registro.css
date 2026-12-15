@@ -369,6 +369,8 @@ input[type='checkbox'] {
   contain-intrinsic-size: auto 46px;
 }
 .row:hover {
+  /* Sin esto, la fila recorta el detalle de las etiquetas. */
+  content-visibility: visible;
   background: #fafafa;
   color: var(--ink);
 }
