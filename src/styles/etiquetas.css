@@ -110,3 +110,25 @@
   left: 0;
   top: 0.25em;
 }
+/* En pantallas táctiles no hay cursor para ver el detalle: explica los iconos sobre la lista. */
+.leyenda-lista {
+  display: none;
+}
+@media (hover: none) {
+  .leyenda-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    list-style: none;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .leyenda-lista li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+}

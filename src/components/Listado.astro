@@ -4,6 +4,7 @@ import Buscador from './Buscador.astro'
 import Etiquetas from './Etiquetas.astro'
 import Filas from './Filas.astro'
 import Icon from './Icon.astro'
+import Leyenda from './Leyenda.astro'
 import Layout from './Layout.astro'
 import Logo from './Logo.astro'
 import * as datos from '../data/consultas'
@@ -64,6 +65,7 @@ const total =
         </div>
       ) : porEmpresa ? (
         <div id="empresas">
+          <Leyenda {empresas} />
           <div class="head grid">
             <span>Empresa</span>
             <span>Brechas</span>

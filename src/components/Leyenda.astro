@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro'
+import type { Distintivos } from '../data/registro'
+
+interface Props {
+  empresas: (Distintivos & { revisar?: string | null })[]
+}
+const { empresas } = Astro.props
+// Solo los iconos que aparecen en la lista, en el orden de las etiquetas.
+const iconos = [
+  empresas.some((e) => e.revisar) && { clase: 'pendiente' as const, texto: 'Alcance por confirmar' },
+  empresas.some((e) => e.ibex35) && { clase: 'ibex' as const, texto: 'IBEX 35' },
+  empresas.some((e) => e.publica) && { clase: 'publica' as const, texto: 'Sector público' },
+  empresas.some((e) => e.gran_empresa) && { clase: 'factura' as const, texto: 'Factura +1.000 M€' },
+  empresas.some((e) => e.participacion_publica) && {
+    clase: 'participada' as const,
+    texto: 'Participación pública',
+  },
+].filter((i) => !!i)
+---
+
+{iconos.length > 0 && (
+  <ul class="leyenda-lista" aria-hidden="true">
+    {iconos.map(({ clase, texto }) => (
+      <li>
+        <Icon name={clase} size={15} />
+        {texto}
+      </li>
+    ))}
+  </ul>
+)}

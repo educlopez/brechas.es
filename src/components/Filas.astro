@@ -1,6 +1,7 @@
 ---
 import Etiquetas from './Etiquetas.astro'
 import Icon from './Icon.astro'
+import Leyenda from './Leyenda.astro'
 import Logo from './Logo.astro'
 import Riesgo from './Riesgo.astro'
 import { fecha, slug, type Resumen } from '../data/registro'
@@ -11,6 +12,7 @@ interface Props {
 ---
 
 <div id="brechas">
+  <Leyenda empresas={Astro.props.brechas} />
   <div class="head grid">
     <slot>
       <span>Fecha</span>
