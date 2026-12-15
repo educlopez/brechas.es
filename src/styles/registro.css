@@ -163,6 +163,20 @@
 .search:focus-within kbd {
   visibility: hidden;
 }
+.search kbd.intro {
+  display: none;
+  width: auto;
+  padding: 0 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+/* Con teclado táctil basta la tecla de buscar que muestra el propio teclado. */
+@media (hover: hover) and (pointer: fine) {
+  .search:focus-within:has(input:not(:placeholder-shown)) kbd.intro {
+    display: grid;
+    visibility: visible;
+  }
+}
 #borrar::after {
   position: absolute;
   content: '';

@@ -60,9 +60,18 @@ const activos = !!(anio || riesgo || reiteradas)
           maxlength="100"
           placeholder="Buscar empresa o dato…"
           aria-keyshortcuts="/"
+          aria-describedby={vivo ? undefined : 'intro'}
+          enterkeyhint="search"
           autocomplete="off"
         />
         <kbd aria-hidden="true">/</kbd>
+        {/* En la portada la lista no cambia al escribir: la búsqueda empieza al pulsar Intro. */}
+        {!vivo && (
+          <kbd class="intro" id="intro">
+            <span class="sr">Pulsa Intro para buscar</span>
+            <span aria-hidden="true">Intro ↵</span>
+          </kbd>
+        )}
         <button type="button" id="borrar" aria-label="Borrar búsqueda">
           <Icon name="close" />
         </button>
