@@ -95,7 +95,8 @@
     text-align: center;
     text-wrap: balance;
     pointer-events: none;
-    animation: aparecer 0.15s var(--ease-out);
+    /* Con espera: al recorrer la lista con el cursor no salta un aviso en cada fila. */
+    animation: aparecer 0.15s var(--ease-out) 0.3s backwards;
   }
 }
 @keyframes aparecer {

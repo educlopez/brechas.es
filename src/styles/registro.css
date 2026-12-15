@@ -420,6 +420,10 @@ input[type='checkbox'] {
 #empresas .grid {
   grid-template-columns: 42% 1fr 25% 23px;
 }
+/* El número de brechas, con cifras de ancho fijo para que las filas alineen. */
+#empresas .grid > :nth-child(2) {
+  font-variant-numeric: tabular-nums;
+}
 .head {
   font-size: 13px;
   color: var(--muted);
@@ -446,11 +450,31 @@ input[type='checkbox'] {
   content-visibility: auto;
   contain-intrinsic-size: auto 46px;
 }
+.row:focus-visible {
+  /* Por dentro: con el margen global, el anillo pisa las filas vecinas. */
+  outline-offset: -2px;
+}
+/* Fuera de la media query: en táctil, la regla global a:hover pondría la fila tocada en rojo. */
 .row:hover {
-  /* Sin esto, la fila recorta el detalle de las etiquetas. */
-  content-visibility: visible;
-  background: #fafafa;
   color: var(--ink);
+}
+/* Respuesta al pulsar, también en táctil, donde no hay hover. */
+.row:active {
+  background: #f4f4f3;
+}
+/* Solo con cursor: en táctil, el hover se queda pegado al volver a la lista. */
+@media (hover: hover) {
+  .row:hover {
+    /* Sin esto, la fila recorta el detalle de las etiquetas. */
+    content-visibility: visible;
+    background: #fafafa;
+  }
+  .row:hover:active {
+    background: #f4f4f3;
+  }
+  .row:hover > svg {
+    color: var(--red);
+  }
 }
 .row time {
   font-size: 14px;
@@ -477,9 +501,6 @@ input[type='checkbox'] {
 .row > svg {
   color: #87878a;
   justify-self: end;
-}
-.row:hover > svg {
-  color: var(--red);
 }
 .todas {
   display: flex;
