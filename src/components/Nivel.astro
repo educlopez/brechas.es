@@ -1,0 +1,21 @@
+---
+import { riesgos, type Riesgo } from '../data/registro'
+interface Props {
+  nivel: Riesgo
+}
+// Barras de intensidad: tantas llenas como nivel de riesgo. El color lo pone la clase level0–3.
+const llenas = riesgos.length - riesgos.indexOf(Astro.props.nivel)
+---
+
+<svg class="nivel" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14">
+  {[0, 1, 2, 3].map((barra) => (
+    <rect
+      class:list={{ llena: barra < llenas }}
+      x={0.5 + barra * 3.4}
+      y={9 - barra * 2.5}
+      width="2.6"
+      height={4.5 + barra * 2.5}
+      rx="0.9"
+    />
+  ))}
+</svg>

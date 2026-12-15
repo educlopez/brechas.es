@@ -162,18 +162,34 @@ textarea {
   font-size: 14px;
   gap: 9px;
 }
-.risk i {
-  width: 8px;
-  height: 8px;
+/* Icono del riesgo: barras de intensidad, tantas llenas como nivel, en el color del nivel. */
+.nivel {
+  flex-shrink: 0;
 }
-.level1 i {
-  background: #f17f30;
+/* Con clase también el primer nivel: si no, el color gris de los iconos del filtro (.selects svg) le gana. */
+.level0 .nivel {
+  color: #df342b;
 }
-.level2 i {
-  background: #deab15;
+/* Las barras vacías, en un tono claro del color del nivel: así «Bajo», con una sola llena,
+   se sigue leyendo verde y no gris. */
+.nivel rect {
+  fill: currentColor;
+  opacity: 0.25;
 }
-.level3 i {
-  background: #5f9f6b;
+.nivel rect.llena {
+  opacity: 1;
+}
+.nivel rect.llena {
+  fill: currentColor;
+}
+.level1 .nivel {
+  color: #f17f30;
+}
+.level2 .nivel {
+  color: #deab15;
+}
+.level3 .nivel {
+  color: #4f9160;
 }
 .note {
   font-size: 13px;
@@ -341,9 +357,9 @@ footer a:hover {
     font-size: 12px;
     gap: 6px;
   }
-  .risk i {
-    width: 7px;
-    height: 7px;
+  .risk .nivel {
+    width: 12px;
+    height: 12px;
   }
   footer::before {
     top: 60px;
@@ -439,6 +455,15 @@ article li {
 }
 article ul {
   padding-left: 22px;
+}
+/* Los niveles de riesgo llevan su icono en lugar de la viñeta. */
+article .niveles {
+  padding-left: 0;
+  list-style: none;
+}
+.niveles .nivel {
+  vertical-align: -1px;
+  margin-right: 3px;
 }
 .back,
 .meta,

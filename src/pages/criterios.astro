@@ -2,6 +2,7 @@
 import Layout from '../components/Layout.astro'
 import Externo from '../components/Externo.astro'
 import Icon from '../components/Icon.astro'
+import Nivel from '../components/Nivel.astro'
 import { autor } from '../data/autor'
 import '../styles/etiquetas.css'
 
@@ -45,22 +46,22 @@ export const prerender = false
       Es una orientación editorial según el posible daño para una persona. Puede cambiar al conocerse
       nuevos datos. No implica una valoración oficial ni atribuye responsabilidad legal.
     </p>
-    <ul>
-      <li>
-        <strong>Muy alto.</strong> Datos de salud o información de tarjeta que puede facilitar pagos
+    <ul class="niveles">
+      <li class="level0">
+        <Nivel nivel="Muy alto" /> <strong>Muy alto.</strong> Datos de salud o información de tarjeta que puede facilitar pagos
         fraudulentos.
       </li>
-      <li>
-        <strong>Alto.</strong> Documentos de identidad, datos bancarios, facturas o claves que pueden
+      <li class="level1">
+        <Nivel nivel="Alto" /> <strong>Alto.</strong> Documentos de identidad, datos bancarios, facturas o claves que pueden
         facilitar una suplantación o el acceso a un servicio.
       </li>
-      <li>
-        <strong>Medio.</strong> Datos de contacto o perfil que pueden facilitar engaños personalizados.
+      <li class="level2">
+        <Nivel nivel="Medio" /> <strong>Medio.</strong> Datos de contacto o perfil que pueden facilitar engaños personalizados.
         También lo usamos de forma provisional si se desconoce el detalle y la fuente excluye
         credenciales y operaciones.
       </li>
-      <li>
-        <strong>Bajo.</strong> Solo la dirección de correo electrónico, sin nombre ni ningún otro dato.
+      <li class="level3">
+        <Nivel nivel="Bajo" /> <strong>Bajo.</strong> Solo la dirección de correo electrónico, sin nombre ni ningún otro dato.
       </li>
     </ul>
     <h2 id="etiquetas">Qué significan las etiquetas</h2>

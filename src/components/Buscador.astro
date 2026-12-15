@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro'
+import Nivel from './Nivel.astro'
 import { clave, ruta, type Filtros, type Vista } from '../data/filtros'
 import { riesgos } from '../data/registro'
 
@@ -107,6 +108,7 @@ const activos = !!(anio || riesgo || reiteradas)
             <option value="">Todos los riesgos</option>
             {riesgos.map((r, i) => (
               <option class={'level' + i} value={clave(r)} selected={r === riesgo}>
+                <Nivel nivel={r} />
                 {r}
               </option>
             ))}

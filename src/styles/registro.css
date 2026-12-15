@@ -383,21 +383,19 @@
     margin-left: auto;
     color: var(--red);
   }
-  #risk option:not(:first-child)::before {
-    content: '';
-    border-radius: 100%;
-    height: 8px;
-    width: 8px;
-    background: #df342b;
+  /* Gana a las reglas de los iconos del botón (.selects svg), que también la alcanzan.
+     El color de cada nivel viene de global.css. */
+  #risk option .nivel {
+    position: static;
+    display: block;
+    width: 14px;
+    height: 14px;
   }
-  #risk option.level1::before {
-    background: #f17f30;
-  }
-  #risk option.level2::before {
-    background: #deab15;
-  }
-  #risk option.level3::before {
-    background: #5f9f6b;
+}
+/* Sin el selector personalizable, las opciones solo muestran texto. */
+@supports not (appearance: base-select) {
+  #risk option .nivel {
+    display: none;
   }
 }
 input[type='checkbox'] {
