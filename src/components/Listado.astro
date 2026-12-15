@@ -108,5 +108,38 @@ const total =
       <a href="/criterios/">Cómo verificamos los casos</a> ·{' '}
       <a href="/criterios/#etiquetas">Qué significan los iconos</a>
     </p>
+    <button id="arriba" type="button" aria-label="Volver al inicio del listado">
+      <Icon name="up" size={18} />
+    </button>
   </section>
 </Layout>
+
+<script>
+  // Tras mucho scroll aparece un botón que devuelve al principio del listado (título y buscador).
+  const boton = document.getElementById('arriba')!
+  let pendiente = false
+  const revisar = () => {
+    pendiente = false
+    const titulo = document.getElementById('titulo')!
+    // Visible a partir de dos pantallas por debajo del título.
+    const lejos = -titulo.getBoundingClientRect().top > innerHeight * 2
+    boton.classList.toggle('visible', lejos)
+  }
+  addEventListener(
+    'scroll',
+    () => {
+      if (!pendiente) requestAnimationFrame(revisar)
+      pendiente = true
+    },
+    { passive: true },
+  )
+  revisar()
+  boton.addEventListener('click', () => {
+    const titulo = document.getElementById('titulo')!
+    const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches
+    titulo.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' })
+    // El foco pasa al título: el botón se oculta y el teclado sigue desde el inicio.
+    titulo.tabIndex = -1
+    titulo.focus({ preventScroll: true })
+  })
+</script>
