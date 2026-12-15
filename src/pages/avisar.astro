@@ -332,6 +332,7 @@ export const prerender = false
   /* Al pulsar, el botón cede un poco: confirma el clic antes de que empiece el cifrado. */
   @media (prefers-reduced-motion: no-preference) {
     button,
+    button[type='submit'],
     .siguiente a {
       transition:
         background 0.18s,
