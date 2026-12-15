@@ -195,8 +195,7 @@
   border-bottom: 1px solid var(--line);
   /* El panel se despliega en lugar de empujar la lista de golpe. */
   interpolate-size: allow-keywords;
-  overflow: clip;
-  overflow-clip-margin: 6px;
+  overflow-y: clip;
   transition:
     height 0.22s var(--ease-out),
     padding 0.22s var(--ease-out),
@@ -208,8 +207,9 @@
   padding-block: 0;
   opacity: 0;
 }
+/* Solo al pulsar el botón: si la página ya llega filtrada, el panel aparece abierto. */
 @starting-style {
-  #filtros {
+  #filtros[data-animar] {
     height: 0;
     padding-block: 0;
     opacity: 0;

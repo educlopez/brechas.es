@@ -73,6 +73,7 @@ campo<HTMLButtonElement>('limpiar').addEventListener('click', () => {
   if (vivo) actualizar()
 })
 filtrar.addEventListener('click', () => {
+  panel.dataset.animar = ''
   panel.hidden = !panel.hidden
   filtrar.setAttribute('aria-expanded', String(!panel.hidden))
 })
