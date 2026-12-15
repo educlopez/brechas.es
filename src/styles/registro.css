@@ -165,8 +165,8 @@
 }
 .search kbd.intro {
   display: none;
-  width: auto;
-  padding: 0 6px;
+  width: 54px;
+  padding: 0;
   font-size: 12px;
   white-space: nowrap;
 }
@@ -175,6 +175,10 @@
   .search:focus-within:has(input:not(:placeholder-shown)) kbd.intro {
     display: grid;
     visibility: visible;
+  }
+  /* Deja sitio a la tecla para que el texto no se mueva al escribir. */
+  .search:focus-within:has(kbd.intro) input:not(:placeholder-shown) {
+    width: 154px;
   }
 }
 #borrar::after {
