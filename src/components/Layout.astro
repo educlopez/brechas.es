@@ -2,6 +2,7 @@
 import '../styles/global.css'
 import Externo from './Externo.astro'
 import Icon from './Icon.astro'
+import Huella from './Huella.astro'
 import { autor } from '../data/autor'
 import { fecha } from '../data/registro'
 import serif from '../fonts/RegistroSerif.woff2?url'
@@ -239,7 +240,7 @@ const pie: [string, [string, string][]][] = [
         </span>
       ) : (
         <a href="/" class="brand">
-          <img src="/huella.svg?v=2" width="30" height="32" alt="" />
+          <Huella width={30} height={32} />
           brechas.es
         </a>
       )}
@@ -274,7 +275,7 @@ const pie: [string, [string, string][]][] = [
       <div class="frame">
         <div class="lema">
           <a href="/" class="brand">
-            <img src="/huella.svg?v=2" width="30" height="32" alt="" />
+            <Huella width={30} height={32} />
             brechas.es
           </a>
           <p>Registro público de brechas de seguridad y&nbsp;exposición de datos personales en España</p>

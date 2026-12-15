@@ -5,6 +5,7 @@ import Buscador from '../components/Buscador.astro'
 import Contexto from '../components/Contexto.astro'
 import Filas from '../components/Filas.astro'
 import Icon from '../components/Icon.astro'
+import Huella from '../components/Huella.astro'
 import * as datos from '../data/consultas'
 import { slug } from '../data/registro'
 
@@ -24,7 +25,7 @@ const [{ brechas, empresas, revision }, ultimas, anios] = await Promise.all([
   {revision}
 >
   <section class="intro">
-    <img src="/huella.svg?v=2" width="62" height="66" alt="" />
+    <Huella />
     <h1>
       brechas.es{' '}
       <span>Registro público de brechas de seguridad y&nbsp;exposición de datos personales en España</span>

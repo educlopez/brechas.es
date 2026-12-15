@@ -19,9 +19,43 @@
   text-align: center;
   padding: 22px 0 66px;
 }
-.intro img {
+.intro .huella {
+  --respira: 0.028;
   display: block;
   margin: auto;
+}
+/* La huella se dibuja una vez al llegar a la portada: primero el rojo exterior, luego el amarillo. */
+.intro .huella path:nth-child(2) {
+  animation-delay: 0.07s;
+}
+.intro .huella path:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.intro .huella path:nth-child(4) {
+  animation-delay: 0.24s;
+}
+.intro .huella path:nth-child(5) {
+  animation-delay: 0.31s;
+}
+.intro .huella path:nth-child(6) {
+  animation-delay: 0.38s;
+}
+.intro .huella path:nth-child(7) {
+  animation-delay: 0.45s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro .huella path {
+    stroke-dasharray: 1;
+    animation-name: trazar;
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-fill-mode: backwards;
+  }
+}
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 .intro h1 {
   font-size: clamp(72px, 8vw, 100px);
@@ -444,7 +478,7 @@ input[type='checkbox'] {
   .intro {
     padding: 34px 0 48px;
   }
-  .intro img {
+  .intro .huella {
     width: 50px;
     height: 53px;
   }
