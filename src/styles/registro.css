@@ -363,6 +363,10 @@ input[type='checkbox'] {
   min-height: 74px;
   padding-block: 14px;
   transition: background 0.15s;
+  /* Las listas completas tienen cientos de filas: el navegador solo pinta las visibles.
+     El tamaño estimado no incluye el relleno vertical. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 46px;
 }
 .row:hover {
   background: #fafafa;
@@ -504,6 +508,12 @@ input[type='checkbox'] {
   }
   #brechas .row > svg {
     grid-area: 1/3/4;
+  }
+  #brechas .row {
+    contain-intrinsic-size: auto 76px;
+  }
+  #empresas .row {
+    contain-intrinsic-size: auto 74px;
   }
   .row .risk {
     padding-left: 36px;
