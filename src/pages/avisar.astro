@@ -329,6 +329,19 @@ export const prerender = false
   .siguiente a:hover {
     background: var(--red);
   }
+  /* Al pulsar, el botón cede un poco: confirma el clic antes de que empiece el cifrado. */
+  @media (prefers-reduced-motion: no-preference) {
+    button,
+    .siguiente a {
+      transition:
+        background 0.18s,
+        scale 0.16s var(--ease-out);
+    }
+    button:not(:disabled):active,
+    .siguiente a:active {
+      scale: 0.97;
+    }
+  }
   #otro {
     min-height: 44px;
     background: none;
